@@ -2,8 +2,8 @@
 
 Using a coding agent? The docs page "Start here if you're an AI agent"
 holds the modeling rules for a plan. That page lists the questions to ask
-the client before a plan is built, such as the break rules and how strict
-the time windows are. The address
+the business whose tours you plan before a plan is built, such as the break
+rules and how strict the time windows are. The address
 https://developers.kardinal.ai/getting-started/agent-modeling-checklist.md
 returns its full text as plain Markdown.
 
