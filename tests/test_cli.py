@@ -179,7 +179,7 @@ def test_init_skill_cites_the_pitfalls_the_docs_and_the_version(tmp_path, monkey
     for expected in ("5 seconds", "about one minute", "unaffectedStopIds", "final state"):
         assert expected in text
     assert "https://developers.kardinal.ai/llms.txt" in text
-    assert "https://developers.kardinal.ai/getting-started/agent-modeling-checklist" in text
+    assert "https://developers.kardinal.ai/getting-started/agent-modeling-checklist.md" in text
     assert sdk_version() in text
     assert "{version}" not in text
     paths_line = (
@@ -190,7 +190,7 @@ def test_init_skill_cites_the_pitfalls_the_docs_and_the_version(tmp_path, monkey
     checklist_line = (
         "- Start here if you're an AI agent (the modeling rules that Integration paths "
         "sends you to first): "
-        "https://developers.kardinal.ai/getting-started/agent-modeling-checklist"
+        "https://developers.kardinal.ai/getting-started/agent-modeling-checklist.md"
     )
     llms_line = "- Every page of the docs, for an agent: https://developers.kardinal.ai/llms.txt"
     for line in (paths_line, checklist_line, llms_line):
