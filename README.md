@@ -8,7 +8,14 @@ pip install kardinal-ai          # library only
 pip install "kardinal-ai[cli]"   # + the `kardinal` command
 ```
 
-Using a coding agent? Run `kardinal init` at the root of your repository
+Using a coding agent? The docs page "Start here if you're an AI agent"
+holds the modeling rules for a plan. That page lists the questions to ask
+the client before a plan is built, such as the break rules and how strict
+the time windows are. The address
+https://developers.kardinal.ai/getting-started/agent-modeling-checklist.md
+returns its full text as plain Markdown.
+
+Run `kardinal init` at the root of your repository
 (it needs the `cli` extra). It writes a skill for this SDK to
 `.claude/skills/kardinal-python/SKILL.md` (Claude Code) and to
 `.agents/skills/kardinal-python/SKILL.md` (Codex, Mistral Vibe). The skill
