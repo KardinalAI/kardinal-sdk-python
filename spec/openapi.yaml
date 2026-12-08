@@ -72,7 +72,7 @@ paths:
                   tz: Europe/Paris
                   resources:
                     - id: resource1
-                      vehicleProfile: { type: fly, kmph: 20 }
+                      vehicleProfile: { type: car }
                       workingTimeWindow: { begin: "2026-03-21 08:00", end: "2026-03-21 23:00" }
                   orders:
                     - id: order-1
@@ -104,7 +104,7 @@ paths:
                       tz: Europe/Paris
                       resources:
                         - id: resource1
-                          vehicleProfile: { type: fly, kmph: 20 }
+                          vehicleProfile: { type: car }
                           workingTimeWindow: { begin: "2026-03-21T08:00:00+01:00", end: "2026-03-21T23:00:00+01:00" }
                       orders:
                         - id: order-1
@@ -203,7 +203,7 @@ paths:
                       tz: Europe/Paris
                       resources:
                         - id: resource1
-                          vehicleProfile: { type: fly, kmph: 20 }
+                          vehicleProfile: { type: car }
                           workingTimeWindow: { begin: "2026-03-21T08:00:00+01:00", end: "2026-03-21T23:00:00+01:00" }
                       orders:
                         - id: order-1
@@ -253,7 +253,7 @@ paths:
                   tz: Europe/Paris
                   resources:
                     - id: resource1
-                      vehicleProfile: { type: fly, kmph: 20 }
+                      vehicleProfile: { type: car }
                       workingTimeWindow: { begin: "2026-03-21 08:00", end: "2026-03-21 23:00" }
                   orders:
                     - id: order-1
@@ -288,7 +288,7 @@ paths:
                       tz: Europe/Paris
                       resources:
                         - id: resource1
-                          vehicleProfile: { type: fly, kmph: 20 }
+                          vehicleProfile: { type: car }
                           workingTimeWindow: { begin: "2026-03-21T08:00:00+01:00", end: "2026-03-21T23:00:00+01:00" }
                       orders:
                         - id: order-1
@@ -459,12 +459,12 @@ paths:
                           value: 3
                       tours:
                         - resourceId: resource1
-                          distanceInKm: 10.509
-                          workingDuration: PT25M16S
+                          distanceInKm: 18.215
+                          workingDuration: PT41M37S
                           wayPoints:
                             - { type: stop, stopId: Station-f, arrivalTime: "2026-03-21T08:00:00+01:00", stopKind: pickup }
-                            - { type: stop, stopId: Balard, arrivalTime: "2026-03-21T08:11:04+01:00", stopKind: pickup }
-                            - { type: stop, stopId: Dauphine, arrivalTime: "2026-03-21T08:19:46+01:00", stopKind: pickup }
+                            - { type: stop, stopId: Balard, arrivalTime: "2026-03-21T08:21:13+01:00", stopKind: pickup }
+                            - { type: stop, stopId: Dauphine, arrivalTime: "2026-03-21T08:36:07+01:00", stopKind: pickup }
                     agencyId: BLD1234567_production
                     planId: 4cbd0ab8-282c-4b30-b981-29e1ed8a2016
                     planVersion: 1
@@ -1579,6 +1579,8 @@ components:
         vehicleProfile:
           description: |
             Mode of transport and its travel constraints. Each type exposes different parameters; `truck` is the richest (weight, dimensions, hazardous goods, toll/tunnel/highway avoidance). See the individual `VehicleProfile*` schemas for the full parameter list of each mode. Only the `fly` profile reads `kmph`.
+
+            > **When to use.** Pick `car` for a van with a gross weight of 3.5 t or less, such as a panel van. Pick `truck` for a heavier vehicle, such as a lorry. Decide on the weight, not on a word in the vehicle's name.
 
             > **Modelling pitfall.** A road profile accepts `kmph` without an error or a warning. It then ignores the value.
           oneOf:

@@ -3204,7 +3204,7 @@ class Resource(BaseModel):
         VehicleProfileTruck,
     ] = Field(
         ...,
-        description='Mode of transport and its travel constraints. Each type exposes different parameters; `truck` is the richest (weight, dimensions, hazardous goods, toll/tunnel/highway avoidance). See the individual `VehicleProfile*` schemas for the full parameter list of each mode. Only the `fly` profile reads `kmph`.\n\n> **Modelling pitfall.** A road profile accepts `kmph` without an error or a warning. It then ignores the value.\n',
+        description="Mode of transport and its travel constraints. Each type exposes different parameters; `truck` is the richest (weight, dimensions, hazardous goods, toll/tunnel/highway avoidance). See the individual `VehicleProfile*` schemas for the full parameter list of each mode. Only the `fly` profile reads `kmph`.\n\n> **When to use.** Pick `car` for a van with a gross weight of 3.5 t or less, such as a panel van. Pick `truck` for a heavier vehicle, such as a lorry. Decide on the weight, not on a word in the vehicle's name.\n\n> **Modelling pitfall.** A road profile accepts `kmph` without an error or a warning. It then ignores the value.\n",
         discriminator='type',
     )
     capacities: Optional[Dict[str, float]] = Field(
